@@ -80,8 +80,9 @@ npm run build:web
 1. **Database (MongoDB Atlas M0 — Free Forever, No Credit Card):**
    - Create an M0 cluster, add a database user, allow network access (`0.0.0.0/0` for Render outbound IPs), and copy `MONGODB_URI`.
 2. **Backend (`apps/api` on Render Free Web Service — No Credit Card):**
+   - Runtime: **Node.js 22 LTS** (pinned via `.node-version`, `.nvmrc`, and root `package.json` `engines.node`).
    - Root Directory: `.`
-   - Build Command: `npm ci && npm run build:api`
+   - Build Command: `npm ci --include=dev && npm run build:api` *(installs `@types/*` and `typescript` even when `NODE_ENV=production` is set on Render)*
    - Start Command: `npm --workspace=apps/api run start`
    - Env Vars:
      - `NODE_ENV=production`

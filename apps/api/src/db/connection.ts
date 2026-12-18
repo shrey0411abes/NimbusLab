@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose, { ConnectOptions } from 'mongoose';
 
 export async function connectDatabase(uri: string): Promise<typeof mongoose> {
   if (mongoose.connection.readyState === 1) {
@@ -6,10 +6,11 @@ export async function connectDatabase(uri: string): Promise<typeof mongoose> {
   }
 
   mongoose.set('strictQuery', true);
-  return mongoose.connect(uri, {
+  const options: ConnectOptions = {
     maxPoolSize: 20,
     serverSelectionTimeoutMS: 10000,
-  });
+  };
+  return mongoose.connect(uri, options);
 }
 
 export async function disconnectDatabase(): Promise<void> {

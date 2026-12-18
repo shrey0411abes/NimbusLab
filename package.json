@@ -17,6 +17,6 @@
     "typecheck:web": "npm --workspace=apps/web run typecheck"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0 <23.0.0"
   }
 }
