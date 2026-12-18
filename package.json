@@ -1,0 +1,22 @@
+{
+  "name": "nimbuslab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NimbusLab — Simulated Cloud Infrastructure Control Plane",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=apps/api run dev",
+    "build:api": "npm --workspace=apps/api run build",
+    "test:api": "npm --workspace=apps/api run test",
+    "typecheck:api": "npm --workspace=apps/api run typecheck",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build:web": "npm --workspace=apps/web run build",
+    "typecheck:web": "npm --workspace=apps/web run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

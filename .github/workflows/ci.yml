@@ -1,0 +1,33 @@
+name: NimbusLab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Build Backend API
+        run: npm run typecheck:api && npm run build:api
+
+      - name: Run Backend Unit & Integration Tests
+        run: npm run test:api
+
+      - name: Typecheck & Build Frontend Web
+        run: npm run typecheck:web && npm run build:web
