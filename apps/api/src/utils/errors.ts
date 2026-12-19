@@ -80,9 +80,11 @@ export function errorHandler(
   }
 
   const isProd = process.env.NODE_ENV === 'production';
-  if (!isProd) {
-    console.error('[API Error]', err);
-  }
+  console.error('[API Error]', {
+    path: _req.originalUrl,
+    method: _req.method,
+    error: err instanceof Error ? { name: err.name, message: err.message, stack: err.stack } : err,
+  });
 
   return res.status(500).json({
     success: false,
